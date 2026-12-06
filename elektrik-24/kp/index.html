@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Электрик-24 — предложение по сайту и Яндекс Картам</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #19222d;
+    --muted: #4d5c69;
+    --paper: #fff;
+    --canvas: #edf0f2;
+    --line: #d9e1e6;
+    --blue: #123040;
+    --link: #1a536f;
+    --pale: #edf5f8;
+    --amber: #f9d276;
+    --warm: #fff5dc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    color: var(--ink);
+    background: var(--canvas);
+    font: 16px/1.52 "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { line-height: 1.13; text-wrap: balance; }
+  h1 { font-size: clamp(35px, 6vw, 63px); letter-spacing: -.042em; }
+  h2 { font-size: clamp(27px, 4vw, 39px); letter-spacing: -.028em; }
+  h3 { font-size: 18px; }
+  a { color: var(--link); text-underline-offset: .17em; }
+  a:focus-visible, summary:focus-visible {
+    outline: 3px solid #1e759c;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  .nav {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 24px 3px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 14px;
+  }
+  .deck { max-width: 960px; margin: auto; padding: 0 14px 14px; }
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: clamp(22px, 5.3vw, 62px);
+    margin: 16px auto;
+    background: var(--paper);
+    border-radius: 15px;
+    box-shadow: 0 8px 35px #2134470d;
+    scroll-margin-top: 20px;
+  }
+  .mast, .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .mast strong { color: var(--ink); }
+  .foot { border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
+  .hero { background: var(--blue); color: var(--paper); padding: clamp(22px, 4.6vw, 44px); border-radius: 12px; }
+  .hero h1 { max-width: 17ch; }
+  .hero p { color: #dbeaf0; margin-top: 12px; max-width: 58ch; }
+  .kicker { color: var(--link); font-size: 13px; letter-spacing: .06em; font-weight: 700; }
+  .hero .kicker { color: var(--amber); margin-top: 0; margin-bottom: 10px; }
+  .heading > * + * { margin-top: 7px; }
+  .muted, .source { color: var(--muted); }
+  .source { font-size: 13px; }
+  .lead { max-width: 64ch; }
+  .finding {
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 8px 0;
+  }
+  .finding:last-child { border: 0; padding-bottom: 0; }
+  .finding span { color: var(--link); font-weight: 700; }
+  .finding strong { display: inline; }
+  .callout { background: var(--warm); padding: 13px 17px; border-radius: 8px; }
+  .callout strong { color: var(--blue); }
+  .twocol, .paths { display: grid; gap: 10px; }
+  .paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .twocol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .option { background: var(--pale); border-radius: 8px; padding: 13px 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.29; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+  thead th { background: var(--pale); color: var(--blue); font-size: 13px; }
+  tbody th { font-weight: 600; }
+  td:nth-child(2) { white-space: nowrap; }
+  .demo-hero {
+    padding: 22px 25px;
+    background: var(--blue);
+    color: var(--paper);
+    border-radius: 10px;
+  }
+  .demo-hero h3 { font-size: clamp(23px, 4vw, 34px); letter-spacing: -.02em; margin-top: 7px; }
+  .demo-hero p { margin-top: 8px; max-width: 51ch; }
+  .demo-hero .muted { color: #dbeaf0; }
+  .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; margin-top: 12px; }
+  .button { display: inline-block; background: var(--amber); color: var(--ink); padding: 8px 13px; border-radius: 6px; font-weight: 700; text-decoration: none; }
+  .button-muted { color: #e5f4fc; font-weight: 600; }
+  .paths details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .paths summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+  .paths p { margin-top: 5px; font-size: 14px; }
+  .option strong { display: block; margin-bottom: 4px; }
+  .option-alt { background: #f2f4f5; }
+  .steps { display: grid; gap: 9px; }
+  .step { border-bottom: 1px solid var(--line); padding: 0 0 9px; }
+  .step:last-child { border: 0; padding-bottom: 0; }
+  .step h3 { margin-bottom: 4px; }
+  .action { display: grid; gap: 5px; }
+  @media (max-width: 580px) {
+    .deck { padding: 0 8px 8px; }
+    .sheet { gap: 17px; }
+    .twocol, .paths { grid-template-columns: 1fr; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 5px; }
+    td:nth-child(2) { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  @page { size: A4; margin: 13mm 14mm; }
+  @media print {
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { background: var(--paper); font-size: 10.9pt; line-height: 1.37; }
+    .nav, .screen-only { display: none; }
+    .deck { padding: 0; max-width: none; }
+    .sheet { box-shadow: none; border-radius: 0; padding: 0; margin: 0; gap: 4mm; min-height: 268mm; break-after: page; }
+    .sheet:last-child { break-after: auto; }
+    .mast, .source, .foot { font-size: 9pt; }
+    .foot { padding-top: 2mm; }
+    .hero { padding: 8mm; }
+    h1 { font-size: 36pt; }
+    h2 { font-size: 23pt; }
+    h3 { font-size: 13pt; }
+    .finding { padding: 2mm 0; }
+    .callout { padding: 3mm 4mm; }
+    .option { padding: 3mm; }
+    table { font-size: 9.5pt; }
+    th, td { padding: 1.9mm 1.5mm; }
+    thead th { font-size: 8.6pt; }
+    .demo-hero { padding: 5mm; }
+    .demo-hero h3 { font-size: 21pt; }
+    .paths details { padding: 2.5mm; }
+    .paths p { font-size: 9.5pt; }
+    details::details-content { content-visibility: visible; }
+    tr, .finding, .demo-hero, .paths, .option, .callout, .step { break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Содержание предложения">
+  <a href="#audit">Разбор сайта</a>
+  <a href="#demo">Пример главной</a>
+  <a href="#scope">Объём работ</a>
+  <a href="elektrik-24-proposal.pdf">Скачать PDF</a>
+</nav>
+
+<main class="deck">
+  <article class="sheet" id="audit" aria-labelledby="title">
+    <header class="mast"><strong>Предложение для «Электрик-24»</strong><span>Стефани · 6 декабря 2026</span></header>
+    <div class="hero">
+      <p class="kicker">Сайт и Яндекс Карты</p>
+      <h1 id="title">Быстрее найти электрика и понять условия выезда</h1>
+      <p>Предлагаю доработать ваш сайт и карточку в Яндекс Картах. Срочные обращения сразу пойдут к диспетчеру. Для плановых работ посетитель сможет посмотреть цены или запросить смету.</p>
+    </div>
+
+    <div class="heading">
+      <h2>Что мешает выбрать услугу</h2>
+      <p class="lead">У вас уже есть круглосуточный выезд, работа с частными клиентами и организациями, прайс и отзывы. Эти материалы можно использовать в новой структуре.</p>
+    </div>
+
+    <div>
+      <div class="finding"><span aria-hidden="true">01</span><p><strong>Услуги перемешаны.</strong> Аварийные вызовы, бытовой ремонт и электромонтаж на объектах показаны в одних и тех же блоках.</p></div>
+      <div class="finding"><span aria-hidden="true">02</span><p><strong>Условия выезда приходится искать.</strong> Дневной и вечерний тарифы, диагностика и цены на работы стоят в общем списке. Из него сложно понять, что входит в вызов.</p></div>
+      <div class="finding"><span aria-hidden="true">03</span><p><strong>Срок гарантии зависит от того, где смотреть.</strong> На главной указано до пяти лет, в её FAQ — один год для монтажа, на странице вызова на дом — до трёх лет.</p></div>
+      <div class="finding"><span aria-hidden="true">04</span><p><strong>В тексте осталась заглушка номера.</strong> На главной и аварийной странице её можно заменить на действующий номер. Заодно стоит проверить маску телефона и доставку заявки.</p></div>
+      <div class="finding"><span aria-hidden="true">05</span><p><strong>В Картах не видно каталога услуг.</strong> Сейчас в карточке есть телефон, ссылка на сайт, 26 фото и три отзыва. Цены и условия вызова нужно искать на сайте.</p></div>
+    </div>
+    <p class="callout"><strong>С чего начать.</strong> Собрать три направления на главной, вынести условия выезда и оформить те же услуги в Яндекс Бизнесе.</p>
+    <footer class="foot"><span><a href="https://elektrik-24.com/#kontact">Сайт</a> · <a href="https://elektrik-24.com/avarijnyj-elektrik">Аварийная страница</a> · <a href="https://elektrik-24.com/vizvat-elektrika-na-dom">Вызов на дом</a> · <a href="https://yandex.ru/maps/org/elektrik_24/186452598871/">Карточка</a></span><span>1 / 3</span></footer>
+  </article>
+
+  <article class="sheet" id="demo" aria-labelledby="demo-title">
+    <header class="mast"><strong>Электрик-24</strong><span>Вариант А</span></header>
+    <div class="heading">
+      <h2 id="demo-title">Как может выглядеть главная</h2>
+      <p>Срочный вызов виден сразу. Ниже три входа в услуги и короткий прайс на выезд.</p>
+      <p class="screen-only"><a href="../">Открыть кликабельный прототип главной</a></p>
+    </div>
+    <div class="demo-hero">
+      <p class="kicker" style="color:var(--amber);margin-top:0">Москва и Московская область</p>
+      <h3>Аварийный электрик круглосуточно</h3>
+      <p class="muted">Пропал свет, выбивает автомат или искрит розетка? Позвоните. Диспетчер уточнит адрес, время выезда и условия вызова.</p>
+      <div class="buttons">
+        <a class="button" href="tel:+74950707637">+7 (495) 070-76-37</a>
+        <a class="button-muted" href="#demo-price">Посмотреть цены</a>
+      </div>
+    </div>
+    <div class="paths" aria-label="Три направления услуг">
+      <details open>
+        <summary>Аварийная помощь</summary>
+        <p>Пропал свет, неисправен щит или выбивает автомат. Свяжитесь с диспетчером.</p>
+      </details>
+      <details open>
+        <summary>Для дома и квартиры</summary>
+        <p>Розетки, освещение, проводка и монтаж щита. Подберём время для работ.</p>
+      </details>
+      <details open>
+        <summary>Для организаций</summary>
+        <p>Монтаж и обслуживание офисов, магазинов, складов и производств. Подготовим смету по задаче.</p>
+      </details>
+    </div>
+    <div class="heading" id="demo-price">
+      <h3>Минимальная стоимость выезда</h3>
+      <table>
+        <thead><tr><th scope="col">Куда выезжаем</th><th scope="col">С 9:00 до 20:00</th><th scope="col">После 20:00</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Москва</th><td>от 2 500 ₽</td><td>от 5 000 ₽</td></tr>
+          <tr><th scope="row">Московская область</th><td>от 8 000 ₽</td><td>от 12 000 ₽</td></tr>
+        </tbody>
+      </table>
+      <p class="source">В таблице указаны цены с действующего сайта. Перед публикацией уточним, что входит в выезд, когда оплачивается диагностика и какой тариф действует до 9:00.</p>
+    </div>
+    <div class="twocol">
+      <div class="option"><strong>А. Услуги на главной</strong>Три направления со списками работ, ценами и ссылками на действующие страницы. Предлагаю начать с этого варианта.</div>
+      <div class="option option-alt"><strong>Б. Отдельная страница «Услуги»</strong>На главной остаются три короткие карточки. Полный каталог выносим на свою страницу, если это оправдают запросы и объём услуг.</div>
+    </div>
+    <footer class="foot"><span><a href="https://elektrik-24.com/#prays">Действующий прайс</a></span><span>2 / 3</span></footer>
+  </article>
+
+  <article class="sheet" id="scope" aria-labelledby="scope-title">
+    <header class="mast"><strong>Электрик-24</strong><span>Объём работ и приёмка</span></header>
+    <div class="heading">
+      <h2 id="scope-title">Что входит в работу</h2>
+      <p>Доработки можно начать после согласования условий выезда и доступа к сайту и кабинетам Яндекса.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>1. Главная и страницы услуг</h3>
+        <p>Обновлю первый экран, меню, каталог и прайс. У аварии будет кнопка звонка, у плановых работ — переход к услугам, у организаций — запрос сметы. Уберу заглушку номера и сверю условия гарантии. По данным Вебмастера проверю, какие действующие страницы стоит развести по задачам.</p>
+      </div>
+      <div class="step">
+        <h3>2. Карточка в Яндекс Бизнесе</h3>
+        <p>Сверю телефон, географию, режим и рубрики. Подготовлю каталог с согласованными ценами и описаниями, добавлю фотографии работ и короткий текст для запроса отзыва после заказа.</p>
+      </div>
+      <div class="step">
+        <h3>3. Заявки и аналитика</h3>
+        <p>Проверю на телефоне и компьютере, как открываются звонок и мессенджеры и куда приходит тестовая заявка. В Метрике сверю учёт кликов и успешных отправок, в Вебмастере — запросы и посадочные. Если подключён коллтрекинг, проверю учёт фактических звонков.</p>
+      </div>
+    </div>
+
+    <div class="heading">
+      <h3>Как примем работу</h3>
+      <p>На сайте легко найти своё направление и условия выезда. В карточке видны актуальные услуги и цены после модерации. Тестовая заявка приходит ответственному, а согласованные действия учитываются в аналитике.</p>
+    </div>
+
+    <div class="heading">
+      <h3>Что понадобится от вас</h3>
+      <p>Подтверждённые тарифы и состав выезда, правила гарантии, актуальные зоны и адреса, фотографии работ и доступы. Отдельно согласуем, кто принимает заявки и на какой номер идут звонки.</p>
+    </div>
+
+    <div class="callout action">
+      <strong>Первое решение — где разместить каталог</strong>
+      <p>Предлагаю начать с варианта А, с услугами на главной. Стоимость и срок доработок согласуем после выбора варианта и проверки объёма работ.</p>
+    </div>
+
+    <footer class="foot"><span>Стефани</span><span>3 / 3</span></footer>
+  </article>
+</main>
+</body>
+</html>
