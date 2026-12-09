@@ -91,10 +91,8 @@
   .finding strong { display: inline; }
   .callout { background: var(--warm); padding: 13px 17px; border-radius: 8px; }
   .callout strong { color: var(--blue); }
-  .twocol, .paths { display: grid; gap: 10px; }
+  .paths { display: grid; gap: 10px; }
   .paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .twocol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .option { background: var(--pale); border-radius: 8px; padding: 13px 15px; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.29; }
   th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
   thead th { background: var(--pale); color: var(--blue); font-size: 13px; }
@@ -115,17 +113,22 @@
   .paths details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
   .paths summary { cursor: pointer; color: var(--blue); font-weight: 700; }
   .paths p { margin-top: 5px; font-size: 14px; }
-  .option strong { display: block; margin-bottom: 4px; }
-  .option-alt { background: #f2f4f5; }
+  .prototype-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .prototype-links a { background: var(--pale); border-radius: 6px; padding: 8px 12px; font-weight: 650; }
+  .prototype-links a:first-child { background: var(--amber); color: var(--ink); }
   .steps { display: grid; gap: 9px; }
   .step { border-bottom: 1px solid var(--line); padding: 0 0 9px; }
   .step:last-child { border: 0; padding-bottom: 0; }
   .step h3 { margin-bottom: 4px; }
+  .step p + p { margin-top: 5px; }
+  .scope-pages { padding-left: 1.2em; margin: 5px 0 0; }
+  .scope-pages li + li { margin-top: 3px; }
   .action { display: grid; gap: 5px; }
+  .print-only { display: none; }
   @media (max-width: 580px) {
     .deck { padding: 0 8px 8px; }
     .sheet { gap: 17px; }
-    .twocol, .paths { grid-template-columns: 1fr; }
+    .paths { grid-template-columns: 1fr; }
     table { font-size: 12px; }
     th, td { padding: 6px 5px; }
     td:nth-child(2) { white-space: normal; }
@@ -138,6 +141,7 @@
     * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     body { background: var(--paper); font-size: 10.9pt; line-height: 1.37; }
     .nav, .screen-only { display: none; }
+    .print-only { display: block; }
     .deck { padding: 0; max-width: none; }
     .sheet { box-shadow: none; border-radius: 0; padding: 0; margin: 0; gap: 4mm; min-height: 268mm; break-after: page; }
     .sheet:last-child { break-after: auto; }
@@ -149,7 +153,6 @@
     h3 { font-size: 13pt; }
     .finding { padding: 2mm 0; }
     .callout { padding: 3mm 4mm; }
-    .option { padding: 3mm; }
     table { font-size: 9.5pt; }
     th, td { padding: 1.9mm 1.5mm; }
     thead th { font-size: 8.6pt; }
@@ -158,7 +161,7 @@
     .paths details { padding: 2.5mm; }
     .paths p { font-size: 9.5pt; }
     details::details-content { content-visibility: visible; }
-    tr, .finding, .demo-hero, .paths, .option, .callout, .step { break-inside: avoid; }
+    tr, .finding, .demo-hero, .paths, .callout, .step { break-inside: avoid; }
     h1, h2, h3 { break-after: avoid; }
   }
 </style>
@@ -166,18 +169,18 @@
 <body>
 <nav class="nav" aria-label="Содержание предложения">
   <a href="#audit">Разбор сайта</a>
-  <a href="#demo">Пример главной</a>
+  <a href="#demo">Прототипы страниц</a>
   <a href="#scope">Объём работ</a>
   <a href="elektrik-24-proposal.pdf">Скачать PDF</a>
 </nav>
 
 <main class="deck">
   <article class="sheet" id="audit" aria-labelledby="title">
-    <header class="mast"><strong>Предложение для «Электрик-24»</strong><span>Стефани · 7 декабря 2026</span></header>
+    <header class="mast"><strong>Предложение для «Электрик-24»</strong><span>Стефани · 9 декабря 2026</span></header>
     <div class="hero">
       <p class="kicker">Доработка сайта</p>
       <h1 id="title">Понятные условия вызова электрика</h1>
-      <p>Предлагаю обновить первый экран, каталог и прайс. При аварии посетитель сразу увидит номер диспетчера и условия выезда. Для плановых задач он сможет посмотреть цены на работы или запросить смету.</p>
+      <p>Предлагаю обновить главную и две страницы услуг, а также сделать отдельную страницу контактов. При аварии номер диспетчера и условия выезда будут сразу под рукой. Для плановых работ можно будет посмотреть цены и запросить смету.</p>
     </div>
 
     <div class="heading">
@@ -196,11 +199,17 @@
   </article>
 
   <article class="sheet" id="demo" aria-labelledby="demo-title">
-    <header class="mast"><strong>Электрик-24</strong><span>Вариант А</span></header>
+    <header class="mast"><strong>Электрик-24</strong><span>Первый этап</span></header>
     <div class="heading">
-      <h2 id="demo-title">Как может выглядеть главная</h2>
-      <p>На первом экране видны звонок и подсказка, что сказать диспетчеру. Ниже — три входа в услуги, таблица выезда, примеры работ и форма сметы.</p>
-      <p class="screen-only"><a href="../">Открыть кликабельный прототип главной</a></p>
+      <h2 id="demo-title">Как будут связаны страницы</h2>
+      <p>С главной можно сразу позвонить, перейти к аварийному выезду и работам на дому или открыть контакты и запросить смету.</p>
+      <nav class="prototype-links screen-only" aria-label="Кликабельные прототипы">
+        <a href="../">Главная</a>
+        <a href="../avarijnyj-elektrik.html">Аварийный электрик</a>
+        <a href="../vizvat-elektrika-na-dom.html">Электрик на дом</a>
+        <a href="../kontakty.html">Контакты</a>
+      </nav>
+      <p class="print-only"><a href="https://stephaniegamayunova787-crypto.github.io/prototipy/elektrik-24/kp/#demo">Открыть четыре кликабельных прототипа</a></p>
     </div>
     <div class="demo-hero">
       <p class="kicker" style="color:var(--amber);margin-top:0">Москва и Московская область</p>
@@ -236,10 +245,6 @@
       </table>
       <p class="source">Цены взяты с действующего сайта. Для публикации нужно подтвердить состав выезда, условия до 9:00 и правила оплаты диагностики.</p>
     </div>
-    <div class="twocol">
-      <div class="option"><strong>А. Услуги на главной</strong>Три направления со списками работ, ценами и ссылками на действующие страницы. Предлагаю начать с этого варианта.</div>
-      <div class="option option-alt"><strong>Б. Отдельная страница «Услуги»</strong>На главной остаются три короткие карточки. Полный каталог выносим на свою страницу, если это оправдают запросы и объём услуг.</div>
-    </div>
     <footer class="foot"><span><a href="https://elektrik-24.com/#prays">Действующий прайс</a></span><span>2 / 3</span></footer>
   </article>
 
@@ -247,33 +252,43 @@
     <header class="mast"><strong>Электрик-24</strong><span>Объём работ и приёмка</span></header>
     <div class="heading">
       <h2 id="scope-title">Что входит в работу</h2>
-      <p>Доработки можно начать после согласования условий выезда и доступа к сайту, Метрике и Вебмастеру.</p>
     </div>
 
     <div class="steps">
       <div class="step">
-        <h3>1. Главная и страницы услуг</h3>
-        <p>Обновлю первый экран, меню, каталог и прайс. Разделю условия вызова и стоимость работ. Добавлю порядок выезда, примеры из ваших отзывов и короткую форму для организаций и плановых задач. Уберу заглушку номера и сверю условия гарантии.</p>
+        <h3>1. Четыре страницы первого этапа</h3>
+        <ul class="scope-pages">
+          <li><strong>Главная.</strong> Обновлю меню, услуги и прайс. Покажу порядок выезда, примеры работ и форму запроса сметы.</li>
+          <li><strong>Аварийный электрик.</strong> Покажу условия выезда и выведу звонок диспетчеру на первый экран.</li>
+          <li><strong>Электрик на дом.</strong> Соберу бытовые услуги, примеры цен и переход к заявке.</li>
+          <li><strong>Контакты.</strong> Сделаю отдельную страницу с телефонами, почтой, зоной выезда и формой заявки.</li>
+        </ul>
+        <p>Заменю заглушки номера и сверю условия гарантии на обновляемых страницах.</p>
+      </div>
+      <div class="step" id="search-pages">
+        <h3>2. Проверка двух страниц срочного вызова в поиске</h3>
+        <p>Страницы <a href="https://elektrik-24.com/srochno">«Электрик срочно»</a> и <a href="https://elektrik-24.com/srochnii-vizov-elektrika">«Срочный вызов электрика»</a> похожи. Проверю, показываются ли они по одним запросам и сменяют ли друг друга в выдаче.</p>
+        <p>В Вордстате сверю частотность запросов по Москве и области. В Вебмастере сравню запросы, показы, клики и средние позиции обеих страниц за один период. По данным предложу, какой адрес оставить основным. Если страницы дублируют друг друга, согласуем перенос полезного содержания и постоянное перенаправление (301). Если у каждой свои запросы, уточню их назначение.</p>
       </div>
       <div class="step">
-        <h3>2. Заявки и аналитика</h3>
-        <p>Проверю на телефоне и компьютере переход к звонку и путь до получения заявки. В Метрике сверю учёт кликов и отправок, в Вебмастере — запросы и посадочные. Если подключён коллтрекинг, проверю учёт фактических звонков.</p>
+        <h3>3. Заявки и аналитика</h3>
+        <p>Проверю звонок и отправку формы на телефоне и компьютере, учёт кликов и заявок в Метрике. Если подключён коллтрекинг, сверю учёт звонков.</p>
       </div>
     </div>
 
     <div class="heading">
       <h3>Как примем работу</h3>
-      <p>Проверим три пути: срочный звонок, цены плановых работ и запрос сметы для организации. Тестовая заявка должна прийти ответственному. Согласованные действия должны учитываться в аналитике.</p>
+      <p>Пройдём срочный вызов, поиск цен и заявку со страницы контактов. Тестовая заявка должна прийти ответственному. По поисковым страницам согласуем решение на основе сравнения.</p>
     </div>
 
     <div class="heading">
       <h3>Что понадобится от вас</h3>
-      <p>Подтверждённые зоны выезда, тарифы и что в них входит, правила гарантии, фотографии работ и доступы. Отдельно сверим основной номер и куда должны поступать плановые заявки.</p>
+      <p>Доступ к сайту, Метрике и Вебмастеру, подтверждённые контакты, зона выезда, тарифы, гарантия и фотографии работ. Уточним, куда направлять заявки.</p>
     </div>
 
     <div class="callout action">
-      <strong>Первое решение — где разместить каталог</strong>
-      <p>Предлагаю начать с варианта А, с услугами на главной. Стоимость и срок доработок согласуем после выбора варианта и проверки объёма работ.</p>
+      <strong>Срок и стоимость</strong>
+      <p>Согласуем после проверки объёма работ и доступов.</p>
     </div>
 
     <footer class="foot"><span>Стефани</span><span>3 / 3</span></footer>
