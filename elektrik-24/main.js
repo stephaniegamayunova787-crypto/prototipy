@@ -9,36 +9,38 @@ const taskHints = {
   'Организация': 'Напишите тип объекта, район и нужные работы. Упомяните схему или перечень работ, если они есть.',
 };
 
-function updateHint() {
-  taskHint.textContent = taskHints[kind.value] || 'Напишите, где нужны работы и что нужно сделать.';
-  status.hidden = true;
-}
-
-for (const link of document.querySelectorAll('a[data-kind]')) {
-  link.addEventListener('click', () => {
-    kind.value = link.dataset.kind;
-    updateHint();
-  });
-}
-
-kind.addEventListener('change', updateHint);
-form.addEventListener('input', () => {
-  phone.setCustomValidity('');
-  status.hidden = true;
-});
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const digits = phone.value.replace(/\D/g, '');
-  if (!/^[+()\d\s-]+$/.test(phone.value) || digits.length !== 11) {
-    phone.setCustomValidity('Введите номер из 11 цифр.');
-    phone.reportValidity();
-    return;
+if (form) {
+  function updateHint() {
+    taskHint.textContent = taskHints[kind.value] || 'Напишите, где нужны работы и что нужно сделать.';
+    status.hidden = true;
   }
 
-  status.textContent = 'Форма заполнена. Данные никуда не отправлены.';
-  status.hidden = false;
-});
+  for (const link of document.querySelectorAll('a[data-kind]')) {
+    link.addEventListener('click', () => {
+      kind.value = link.dataset.kind;
+      updateHint();
+    });
+  }
+
+  kind.addEventListener('change', updateHint);
+  form.addEventListener('input', () => {
+    phone.setCustomValidity('');
+    status.hidden = true;
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const digits = phone.value.replace(/\D/g, '');
+    if (!/^[+()\d\s-]+$/.test(phone.value) || digits.length !== 11) {
+      phone.setCustomValidity('Введите номер из 11 цифр.');
+      phone.reportValidity();
+      return;
+    }
+
+    status.textContent = 'Форма заполнена. Данные никуда не отправлены.';
+    status.hidden = false;
+  });
+}
 
 const mobileCall = document.querySelector('.mobile-call');
 const heroCall = document.querySelector('.hero .button-call');
