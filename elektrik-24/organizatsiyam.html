@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Электромонтаж для организаций | Электрик-24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к&nbsp;содержанию</a>
+<div class="preview">
+  <div class="wrap preview-inner"><span>Демонстрация сайта</span><a href="kp/">К&nbsp;предложению</a></div>
+</div>
+<header class="header wrap">
+  <a class="wordmark" href="index.html" aria-label="Электрик-24, главная">Электрик<span>24</span></a>
+  <nav aria-label="Основное меню">
+    <a href="index.html#services">Услуги</a><a href="index.html#prices">Цены</a><a href="index.html#works">Примеры работ</a><a href="index.html#faq">Вопросы</a><a href="kontakty.html">Контакты</a>
+  </nav>
+  <a class="header-phone" href="tel:+74950707637">+7 (495) 070-76-37</a>
+</header>
+<main id="content">
+  <section class="hero business-hero" aria-labelledby="hero-heading">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="region">Москва и&nbsp;Московская область</p>
+        <h1 id="hero-heading">Электромонтаж для&nbsp;организаций</h1>
+        <p class="hero-lead">Монтируем и&nbsp;обслуживаем электрику в&nbsp;офисах, магазинах, на&nbsp;складах и&nbsp;производстве. Опишите задачу, чтобы&nbsp;обсудить состав работ и&nbsp;смету.</p>
+        <div class="actions">
+          <a class="button button-dark" href="#request" data-kind="Организация">Запросить смету</a>
+          <a class="text-action" href="kontakty.html">Контакты</a>
+        </div>
+      </div>
+      <aside class="call-card" aria-labelledby="work-heading">
+        <h2 id="work-heading">Работа с&nbsp;организациями</h2>
+        <p>Возможны договор и&nbsp;безналичная оплата. Объём работ, время выезда и&nbsp;документы уточним по&nbsp;вашему объекту.</p>
+        <div class="actions"><a class="button button-call" href="tel:+74950707637">Позвонить диспетчеру</a></div>
+      </aside>
+    </div>
+  </section>
+  <section class="wrap section" aria-labelledby="services-heading">
+    <h2 id="services-heading">Какие работы выполняем</h2>
+    <div class="service-grid">
+      <article class="service"><h3>Монтаж электрики</h3><p>Установка и&nbsp;замена проводки, электрощитов, автоматов и&nbsp;розеток.</p></article>
+      <article class="service"><h3>Освещение</h3><p>Монтаж и&nbsp;ремонт освещения в&nbsp;коммерческих и&nbsp;промышленных помещениях.</p></article>
+      <article class="service"><h3>Диагностика и&nbsp;ремонт</h3><p>Проверка электросети, поиск неисправности и&nbsp;восстановление питания.</p><a href="avarijnyj-elektrik.html">Если&nbsp;нужен аварийный выезд</a></article>
+    </div>
+  </section>
+  <section class="request-section" id="request" aria-labelledby="request-heading">
+    <div class="wrap section request-grid">
+      <div class="section-heading">
+        <h2 id="request-heading">Запросить смету</h2>
+        <p>Укажите тип объекта, адрес или&nbsp;район и&nbsp;коротко опишите задачу. Если&nbsp;есть схема или&nbsp;перечень работ, сообщите об&nbsp;этом.</p>
+      </div>
+      <form class="request-form" id="request-form" method="dialog">
+        <p class="fineprint">Демонстрационная форма. Введите вымышленный номер, чтобы&nbsp;её&nbsp;проверить.</p>
+        <label for="kind">Тип объекта</label>
+        <select id="kind" name="kind" required>
+          <option value="">Выберите тип</option>
+          <option>Дом или&nbsp;квартира</option>
+          <option selected>Организация</option>
+        </select>
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" autocomplete="off" placeholder="+7 999 000-00-00" required>
+        <label for="task">Что&nbsp;нужно сделать</label>
+        <p id="task-hint" class="fineprint">Напишите тип объекта, район и&nbsp;нужные работы. Упомяните схему или&nbsp;перечень работ, если&nbsp;они&nbsp;есть.</p>
+        <textarea id="task" name="task" rows="3" aria-describedby="task-hint"></textarea>
+        <button class="button button-dark" type="submit">Проверить форму</button>
+        <p id="request-status" class="form-status" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer wrap">
+  <strong>Электрик-24</strong>
+  <a href="tel:+74950707637">+7 (495) 070-76-37</a>
+  <span>Москва и&nbsp;Московская область</span>
+  <a href="kontakty.html">Контакты</a>
+</footer>
+<div class="mobile-call"><a class="button button-call" href="tel:+74950707637">Позвонить диспетчеру</a></div>
+</body>
+</html>

@@ -83,6 +83,7 @@ td { white-space:nowrap; }
 .proof-band { background:var(--canvas); }
 .business { align-items:center; gap:clamp(16px,4.5vw,62px); }
 .business .button { margin-top:13px; }
+.business-hero h1 { max-width:16ch; font-size:clamp(34px,5.4vw,70px); }
 .panel { background:var(--canvas); }
 .panel ul { padding-left:1.25em; margin-top:9px; }
 .panel li+li { margin-top:5px; }
